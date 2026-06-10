@@ -28,6 +28,15 @@ const quickFamilies = [
   { label: 'Producto no encontrado', href: '#producto-no-encontrado' },
 ]
 
+const focusCatalogSearch = () => {
+  if (typeof document === 'undefined') return
+
+  document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' })
+  window.setTimeout(() => {
+    document.getElementById('catalog-search')?.focus()
+  }, 420)
+}
+
 export default function Hero() {
   return (
     <section id="inicio" className="relative overflow-hidden bg-gradient-to-br from-white via-brand-soft-blue to-brand-soft-green">
@@ -74,15 +83,15 @@ export default function Hero() {
                 id="hero-product-search"
                 type="text"
                 readOnly
-                onFocus={(event) => event.currentTarget.blur()}
+                onClick={focusCatalogSearch}
                 placeholder="Buscar pañales, guantes, gasas, mascarillas, alcohol gel..."
                 className="h-14 rounded-2xl border border-petrol-100 bg-brand-soft-blue px-4 text-base text-petrol-900 outline-none"
                 aria-label="Buscar producto en el catálogo"
               />
-              <a href="#catalogo" className="premium-button px-5">
+              <button type="button" onClick={focusCatalogSearch} className="premium-button px-5">
                 <Search size={19} />
                 Buscar en catálogo
-              </a>
+              </button>
             </div>
           </div>
 

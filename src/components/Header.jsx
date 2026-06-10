@@ -1,6 +1,7 @@
-import { Menu, MessageCircle, X } from 'lucide-react'
+import { Menu, MessageCircle, ShoppingCart, X } from 'lucide-react'
 import { useState } from 'react'
 import logoIcon from '../assets/logo-frap-icon.png'
+import { useQuoteCart } from '../context/QuoteCartContext'
 import { getGeneralWhatsAppLink } from '../utils/whatsapp'
 
 const navItems = [
@@ -14,6 +15,7 @@ const navItems = [
 
 export default function Header() {
   const [open, setOpen] = useState(false)
+  const { itemCount, openCart } = useQuoteCart()
 
   return (
     <header className="sticky top-0 z-40 border-b border-brand-cyan/15 bg-white/90 shadow-[0_12px_34px_rgba(0,59,122,0.08)] backdrop-blur-xl">
@@ -43,6 +45,20 @@ export default function Header() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
+          <button
+            type="button"
+            onClick={openCart}
+            className="relative inline-flex min-h-12 items-center gap-2 rounded-2xl border border-petrol-100 bg-white px-4 py-3 text-base font-black text-petrol-900 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-cyan"
+            aria-label={`Abrir carrito de cotización con ${itemCount} productos`}
+          >
+            <ShoppingCart size={18} />
+            Cotización
+            {itemCount > 0 && (
+              <span className="absolute -right-2 -top-2 grid min-w-6 place-items-center rounded-full bg-brand-green px-1.5 py-0.5 text-xs font-black text-white">
+                {itemCount}
+              </span>
+            )}
+          </button>
           <a
             href={getGeneralWhatsAppLink()}
             target="_blank"
@@ -89,6 +105,17 @@ export default function Header() {
               <MessageCircle size={18} />
               WhatsApp
             </a>
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false)
+                openCart()
+              }}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-petrol-100 bg-white px-4 py-3 text-base font-black text-petrol-900"
+            >
+              <ShoppingCart size={18} />
+              Carrito de cotización ({itemCount})
+            </button>
           </nav>
         </div>
       )}

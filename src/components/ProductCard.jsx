@@ -1,5 +1,6 @@
-import { ImagePlus, MessageCircle, Minus, PackageCheck, Plus, WalletCards } from 'lucide-react'
+import { ImagePlus, MessageCircle, Minus, PackageCheck, Plus, ShoppingCart, WalletCards } from 'lucide-react'
 import { useState } from 'react'
+import { useQuoteCart } from '../context/QuoteCartContext'
 import { getCategoryByName } from '../data/categories'
 import { formatCLP, getPriceLabel, SHOW_PRICES } from '../utils/currency'
 import { getMaxQuantity, getStockLabel } from '../utils/inventory'
@@ -31,6 +32,7 @@ export default function ProductCard({ product, onQuoteClick }) {
   const referencePrice = getReferencePrice(product)
   const maxQuantity = getMaxQuantity(product)
   const [quantity, setQuantity] = useState(1)
+  const { addItem } = useQuoteCart()
 
   const updateQuantity = (value) => {
     const nextValue = Number.parseInt(value, 10)
@@ -133,14 +135,24 @@ export default function ProductCard({ product, onQuoteClick }) {
           </p>
         )}
 
-        <button
-          type="button"
-          onClick={() => onQuoteClick({ product, quantity })}
-          className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-brand-blue to-brand-green px-5 py-3 text-base font-black text-white shadow-[0_12px_28px_rgba(0,59,122,0.2)] transition duration-300 group-hover:-translate-y-0.5"
-        >
-          <MessageCircle size={18} />
-          Registrar interés
-        </button>
+        <div className="mt-5 grid gap-2">
+          <button
+            type="button"
+            onClick={() => addItem(product, quantity)}
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-brand-blue to-brand-green px-5 py-3 text-base font-black text-white shadow-[0_12px_28px_rgba(0,59,122,0.2)] transition duration-300 group-hover:-translate-y-0.5"
+          >
+            <ShoppingCart size={18} />
+            Agregar a cotización
+          </button>
+          <button
+            type="button"
+            onClick={() => onQuoteClick({ product, quantity })}
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-petrol-100 bg-white px-5 py-3 text-base font-black text-petrol-900 shadow-sm transition duration-300 hover:border-brand-cyan hover:bg-brand-soft-blue"
+          >
+            <MessageCircle size={18} />
+            Cotizar producto
+          </button>
+        </div>
       </div>
     </article>
   )

@@ -12,7 +12,9 @@ import MissingProductSection from './components/MissingProductSection'
 import PacksSection from './components/PacksSection'
 import ProductGrid from './components/ProductGrid'
 import QuickAccess from './components/QuickAccess'
+import QuoteCartDrawer from './components/QuoteCartDrawer'
 import QuoteForm from './components/QuoteForm'
+import { QuoteCartProvider } from './context/QuoteCartContext'
 import { products } from './data/products'
 
 function App() {
@@ -43,7 +45,7 @@ function App() {
   }
 
   return (
-    <>
+    <QuoteCartProvider>
       <Header />
       <main>
         <Hero />
@@ -66,8 +68,9 @@ function App() {
         <DeliverySection />
       </main>
       <Footer />
+      <QuoteCartDrawer />
       <FloatingWhatsAppButton />
-    </>
+    </QuoteCartProvider>
   )
 }
 

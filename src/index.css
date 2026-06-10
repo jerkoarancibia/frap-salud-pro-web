@@ -91,6 +91,14 @@ a {
   animation: fade-in 0.65s ease both;
 }
 
+.fade-up {
+  animation: fade-up 0.7s ease both;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.28s ease both;
+}
+
 .form-input {
   @apply h-14 w-full rounded-2xl border border-slate-200 bg-slate-50/70 px-4 text-base outline-none transition focus:border-brand-blue focus:bg-white focus:ring-4 focus:ring-brand-cyan/20;
 }
@@ -103,5 +111,36 @@ a {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

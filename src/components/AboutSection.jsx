@@ -17,14 +17,15 @@ export default function AboutSection() {
       <BrandWatermark position="bottom-left" className="opacity-[0.03]" />
       <div className="section-shell relative">
         <div className="mx-auto max-w-5xl text-center">
-          <p className="section-kicker">Cuidado familiar</p>
+          <p className="section-kicker">Quiénes somos</p>
           <h2 className="mt-3 text-4xl font-black text-petrol-900">
             Cuidado cercano para familias, cuidadores y adultos mayores
           </h2>
           <p className="mt-6 text-lg leading-9 text-slate-700">
-            Sabemos que detrás de cada producto puede haber una necesidad importante: una recuperación, una enfermedad,
-            una persona mayor o una familia organizando cuidados en casa. En Frap Salud Pro buscamos acompañarte con
-            atención clara, respeto y soluciones prácticas.
+            Frap Salud Pro SpA es una empresa de Quilpué dedicada a la venta minorista de artículos ortopédicos,
+            insumos médicos, higiene, curaciones y cuidado adulto. Sabemos que detrás de cada producto puede haber una
+            necesidad importante: una recuperación, una persona mayor o una familia organizando cuidados en casa.
+            Buscamos acompañarte con atención clara, respeto y soluciones prácticas.
           </p>
         </div>
 

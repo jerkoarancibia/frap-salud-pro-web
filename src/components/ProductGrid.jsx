@@ -1,5 +1,5 @@
 import { Search, SlidersHorizontal, X } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { categories } from '../data/categories'
 import { hasStock, isLowStock } from '../utils/inventory'
 import ProductCard from './ProductCard'
@@ -15,6 +15,7 @@ export default function ProductGrid({
 }) {
   const [selectedInquiry, setSelectedInquiry] = useState(null)
   const [quickFilter, setQuickFilter] = useState('')
+  const [visibleCount, setVisibleCount] = useState(12)
   const visibleProducts = products.filter((product) => {
     if (quickFilter === 'featured') return product.featured
     if (quickFilter === 'highRotation') return product.rotation === 'Alta'
@@ -22,6 +23,12 @@ export default function ProductGrid({
     if (quickFilter === 'lowStock') return isLowStock(product)
     return true
   })
+  const displayedProducts = visibleProducts.slice(0, visibleCount)
+  const hasMoreProducts = displayedProducts.length < visibleProducts.length
+
+  useEffect(() => {
+    setVisibleCount(12)
+  }, [products, selectedCategory, searchTerm, quickFilter])
 
   return (
     <section id="catalogo" className="bg-gradient-to-b from-white to-slate-50 py-14">
@@ -40,6 +47,7 @@ export default function ProductGrid({
           <label className="relative block">
             <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={19} />
             <input
+              id="catalog-search"
               value={searchTerm}
               onChange={(event) => onSearch(event.target.value)}
               placeholder="Buscar producto por nombre"
@@ -131,7 +139,7 @@ export default function ProductGrid({
 
         {visibleProducts.length > 0 ? (
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-            {visibleProducts.map((product) => (
+            {displayedProducts.map((product) => (
               <ProductCard key={product.id} product={product} onQuoteClick={setSelectedInquiry} />
             ))}
           </div>
@@ -141,7 +149,16 @@ export default function ProductGrid({
             <p className="mt-2 text-sm text-slate-600">Prueba otra búsqueda o limpia los filtros para ver el catálogo completo.</p>
           </div>
         )}
-        <div className="mt-8 flex justify-center">
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          {hasMoreProducts && (
+            <button
+              type="button"
+              onClick={() => setVisibleCount((count) => count + 12)}
+              className="premium-button px-5 py-3 text-sm"
+            >
+              Ver más productos ({visibleProducts.length - displayedProducts.length})
+            </button>
+          )}
           <a href="#inicio" className="secondary-button px-5 py-3 text-sm">
             Volver arriba
           </a>
